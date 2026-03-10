@@ -1,0 +1,172 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bullion Trading Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+color:white;
+text-align:center;
+overflow-x:hidden;
+background:linear-gradient(-45deg,#0f172a,#1e293b,#0ea5e9,#9333ea);
+background-size:400% 400%;
+animation:bgmove 10s ease infinite;
+}
+
+@keyframes bgmove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+header{
+padding:20px;
+font-size:24px;
+font-weight:bold;
+background:rgba(0,0,0,0.4);
+}
+
+.clock{
+margin-top:10px;
+font-size:16px;
+}
+
+.container{
+margin-top:40px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:20px;
+}
+
+.card{
+background:rgba(30,41,59,0.85);
+width:260px;
+padding:20px;
+border-radius:12px;
+box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+.symbol{
+font-size:20px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+/* ticker */
+
+.ticker{
+width:100%;
+overflow:hidden;
+white-space:nowrap;
+margin:10px 0;
+}
+
+.ticker span{
+display:inline-block;
+padding-left:100%;
+animation:ticker 18s linear infinite;
+font-size:18px;
+}
+
+@keyframes ticker{
+0%{transform:translateX(0)}
+100%{transform:translateX(-100%)}
+}
+
+.green{color:#22c55e;}
+.gold{color:#facc15;}
+.blue{color:#38bdf8;}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+KKrunwal's Trading Dashboard
+<div class="clock" id="clock"></div>
+</header>
+
+<div class="container">
+
+<!-- GOLD -->
+
+<div class="card">
+<div class="symbol">Gold (XAU/USD)</div>
+
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
+{
+"symbol": "OANDA:XAUUSD",
+"width": "100%",
+"colorTheme": "dark",
+"isTransparent": true,
+"locale": "en"
+}
+</script>
+
+</div>
+</div>
+
+
+<!-- SCROLL TICKER BETWEEN -->
+
+<div class="ticker">
+<span>
+<span class="gold"> Runwal Computer Vision, Merta city</span> •
+<span class="green"> BULLION PRICES STREAM </span> •
+<span class="blue"> Please contact for more update  </span> •
+<span class="gold"> Mr. Kamlesh Kumar +91-89-4968-1368 </span> •
+<span class="green"> TRADING TERMINAL </span> •
+</span>
+</div>
+
+
+<!-- SILVER -->
+
+<div class="card">
+<div class="symbol">Silver (XAG/USD)</div>
+
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
+{
+"symbol": "OANDA:XAGUSD",
+"width": "100%",
+"colorTheme": "dark",
+"isTransparent": true,
+"locale": "en"
+}
+</script>
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+function updateClock(){
+let now = new Date();
+document.getElementById("clock").innerHTML =
+now.toLocaleDateString()+" | "+now.toLocaleTimeString();
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+</script>
+
+</body>
+</html>
+```
